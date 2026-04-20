@@ -1,0 +1,1083 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>이산수학 시험 완벽 요약서 | 계명대학교</title>
+<style>
+  :root {
+    --primary: #1a3c6b;
+    --accent: #e63946;
+    --highlight: #fff3cd;
+    --highlight-border: #ffc107;
+    --green: #2d6a4f;
+    --green-bg: #d8f3dc;
+    --purple: #5a189a;
+    --purple-bg: #ede0ff;
+    --blue-bg: #e3f0ff;
+    --card-bg: #ffffff;
+    --border: #dee2e6;
+    --text: #212529;
+    --subtext: #495057;
+    --chapter-colors: #1a3c6b, #9b2226, #2d6a4f, #5a189a, #0077b6;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif;
+    background: #f1f3f5;
+    color: var(--text);
+    line-height: 1.7;
+    font-size: 15px;
+  }
+
+  /* ── 커버 ── */
+  .cover {
+    background: linear-gradient(135deg, #1a3c6b 0%, #0077b6 100%);
+    color: white;
+    text-align: center;
+    padding: 60px 20px 50px;
+  }
+  .cover .badge {
+    display: inline-block;
+    background: rgba(255,255,255,0.2);
+    border: 1px solid rgba(255,255,255,0.4);
+    border-radius: 20px;
+    padding: 4px 16px;
+    font-size: 13px;
+    margin-bottom: 16px;
+  }
+  .cover h1 { font-size: 2.4em; font-weight: 700; margin-bottom: 8px; letter-spacing: -0.5px; }
+  .cover p { font-size: 1.05em; opacity: 0.85; margin-bottom: 6px; }
+  .cover .chapters {
+    display: flex; flex-wrap: wrap; justify-content: center; gap: 10px; margin-top: 28px;
+  }
+  .cover .chapters span {
+    background: rgba(255,255,255,0.15);
+    border: 1px solid rgba(255,255,255,0.3);
+    border-radius: 8px;
+    padding: 6px 14px;
+    font-size: 13px;
+  }
+
+  /* ── TOC ── */
+  .toc {
+    max-width: 860px; margin: 30px auto 0; padding: 0 20px;
+  }
+  .toc-box {
+    background: white; border-radius: 12px; padding: 24px 28px;
+    box-shadow: 0 2px 12px rgba(0,0,0,0.07);
+  }
+  .toc-box h2 { font-size: 1.1em; color: var(--primary); margin-bottom: 14px; }
+  .toc-list { list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: 6px; }
+  .toc-list li a {
+    color: var(--subtext); text-decoration: none; font-size: 14px;
+    display: flex; align-items: center; gap: 6px;
+  }
+  .toc-list li a:hover { color: var(--primary); }
+  .toc-num {
+    width: 22px; height: 22px; border-radius: 50%;
+    background: var(--primary); color: white;
+    font-size: 11px; display: inline-flex; align-items: center; justify-content: center;
+    flex-shrink: 0;
+  }
+
+  /* ── 본문 ── */
+  .content { max-width: 860px; margin: 0 auto; padding: 20px; }
+
+  /* ── 챕터 헤더 ── */
+  .chapter {
+    margin-bottom: 32px;
+    border-radius: 14px;
+    overflow: hidden;
+    box-shadow: 0 2px 14px rgba(0,0,0,0.08);
+  }
+  .chapter-header {
+    padding: 20px 28px;
+    color: white;
+    display: flex; align-items: center; gap: 14px;
+  }
+  .ch1 .chapter-header { background: linear-gradient(90deg, #1a3c6b, #0077b6); }
+  .ch2 .chapter-header { background: linear-gradient(90deg, #9b2226, #c1121f); }
+  .ch3 .chapter-header { background: linear-gradient(90deg, #1b4332, #2d6a4f); }
+  .ch4 .chapter-header { background: linear-gradient(90deg, #3a0ca3, #7b2d8b); }
+  .ch5 .chapter-header { background: linear-gradient(90deg, #0f4c75, #1b6ca8); }
+  .ch6 .chapter-header { background: linear-gradient(90deg, #7b3f00, #b5541c); }
+
+  .chapter-icon {
+    width: 48px; height: 48px;
+    background: rgba(255,255,255,0.2);
+    border-radius: 12px;
+    display: flex; align-items: center; justify-content: center;
+    font-size: 22px; flex-shrink: 0;
+  }
+  .chapter-header h2 { font-size: 1.35em; font-weight: 700; }
+  .chapter-header p { font-size: 13px; opacity: 0.85; margin-top: 2px; }
+
+  .chapter-body { background: white; padding: 24px 28px; }
+
+  /* ── 섹션 ── */
+  .section { margin-bottom: 24px; }
+  .section-title {
+    font-size: 1.05em; font-weight: 700;
+    color: var(--primary);
+    border-left: 4px solid var(--primary);
+    padding-left: 10px;
+    margin-bottom: 12px;
+  }
+  .ch2 .section-title { color: #9b2226; border-color: #9b2226; }
+  .ch3 .section-title { color: #1b4332; border-color: #1b4332; }
+  .ch4 .section-title { color: #3a0ca3; border-color: #3a0ca3; }
+  .ch5 .section-title { color: #0f4c75; border-color: #0f4c75; }
+  .ch6 .section-title { color: #7b3f00; border-color: #7b3f00; }
+
+  /* ── 강조 박스 ── */
+  .exam-box {
+    background: #fff8e1;
+    border: 2px solid #ffc107;
+    border-radius: 10px;
+    padding: 14px 18px;
+    margin: 12px 0;
+    position: relative;
+  }
+  .exam-box::before {
+    content: "⭐ 시험 포인트";
+    font-size: 11px; font-weight: 700;
+    color: #e65100;
+    display: block; margin-bottom: 6px;
+  }
+
+  .def-box {
+    background: var(--blue-bg);
+    border-left: 4px solid #0077b6;
+    border-radius: 0 8px 8px 0;
+    padding: 12px 16px;
+    margin: 10px 0;
+  }
+  .def-box strong { color: #0077b6; }
+
+  .formula-box {
+    background: #f8f9fa;
+    border: 1px solid #dee2e6;
+    border-radius: 8px;
+    padding: 12px 16px;
+    margin: 10px 0;
+    font-family: 'Courier New', monospace;
+    font-size: 14px;
+  }
+
+  .tip-box {
+    background: var(--green-bg);
+    border-left: 4px solid var(--green);
+    border-radius: 0 8px 8px 0;
+    padding: 12px 16px;
+    margin: 10px 0;
+  }
+  .tip-box::before {
+    content: "💡 핵심 암기";
+    font-size: 11px; font-weight: 700; color: var(--green);
+    display: block; margin-bottom: 5px;
+  }
+
+  .warn-box {
+    background: #fff0f0;
+    border-left: 4px solid var(--accent);
+    border-radius: 0 8px 8px 0;
+    padding: 12px 16px;
+    margin: 10px 0;
+  }
+  .warn-box::before {
+    content: "⚠️ 주의";
+    font-size: 11px; font-weight: 700; color: var(--accent);
+    display: block; margin-bottom: 5px;
+  }
+
+  /* ── 표 ── */
+  table {
+    width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 14px;
+  }
+  th {
+    background: var(--primary); color: white;
+    padding: 8px 12px; text-align: center; font-weight: 600;
+  }
+  .ch2 th { background: #9b2226; }
+  .ch3 th { background: #1b4332; }
+  .ch4 th { background: #3a0ca3; }
+  .ch5 th { background: #0f4c75; }
+  .ch6 th { background: #7b3f00; }
+  td { padding: 8px 12px; border: 1px solid #dee2e6; vertical-align: middle; }
+  tr:nth-child(even) td { background: #f8f9fa; }
+  td.center, th.center { text-align: center; }
+
+  /* ── 플로우 ── */
+  .flow {
+    display: flex; align-items: center; flex-wrap: wrap; gap: 6px; margin: 10px 0;
+  }
+  .flow-step {
+    background: var(--blue-bg); border: 1px solid #90c6f0;
+    border-radius: 8px; padding: 6px 12px; font-size: 13px; font-weight: 600;
+  }
+  .flow-arrow { color: #aaa; font-size: 18px; }
+
+  /* ── 그리드 카드 ── */
+  .card-grid {
+    display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin: 12px 0;
+  }
+  .card {
+    background: #f8f9fa; border-radius: 10px;
+    padding: 14px 16px; border: 1px solid #e9ecef;
+  }
+  .card h4 { font-size: 13px; color: var(--primary); margin-bottom: 6px; font-weight: 700; }
+  .card p, .card li { font-size: 13px; color: var(--subtext); }
+  .card ul { padding-left: 16px; }
+  .card.highlight { border: 2px solid #ffc107; background: #fff8e1; }
+  .card.highlight h4 { color: #e65100; }
+
+  /* ── 리스트 ── */
+  ul.clean, ol.clean { padding-left: 20px; margin: 8px 0; }
+  ul.clean li, ol.clean li { margin-bottom: 4px; font-size: 14px; }
+
+  mark { background: #ffe082; padding: 1px 4px; border-radius: 3px; font-weight: 700; }
+
+  .divider { border: none; border-top: 2px dashed #e9ecef; margin: 20px 0; }
+
+  /* ── 푸터 ── */
+  .footer {
+    text-align: center; padding: 30px 20px;
+    color: #999; font-size: 13px;
+  }
+
+  @media(max-width: 600px) {
+    .card-grid { grid-template-columns: 1fr; }
+    .toc-list { grid-template-columns: 1fr; }
+    .chapter-body { padding: 18px 16px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ══════════════════ 커버 ══════════════════ -->
+<div class="cover">
+  <div class="badge">계명대학교 · 이산수학 (ISIP Lab)</div>
+  <h1>📘 이산수학 시험 완벽 요약서</h1>
+  <p>이것만 보고 시험장에 가세요 — 핵심 개념 · 공식 · 예제 완전 정리</p>
+  <p style="font-size:12px; opacity:0.7;">담당 교수 : 이덕우, 이정연 | 계명대학교</p>
+  <div class="chapters">
+    <span>📌 수의 표현</span>
+    <span>📌 논리와 명제</span>
+    <span>📌 행렬 이론</span>
+    <span>📌 함수</span>
+  </div>
+</div>
+
+<!-- ══════════════════ TOC ══════════════════ -->
+<div class="toc">
+  <div class="toc-box">
+    <h2>📋 목차</h2>
+    <ul class="toc-list">
+      <li><a href="#ch1"><span class="toc-num">1</span>수의 표현 · 진법 · 보수</a></li>
+      <li><a href="#ch2"><span class="toc-num" style="background:#9b2226;">2</span>명제와 논리연산</a></li>
+      <li><a href="#ch3"><span class="toc-num" style="background:#1b4332;">3</span>술어논리 · 증명 · 추론</a></li>
+      <li><a href="#ch4"><span class="toc-num" style="background:#3a0ca3;">4</span>행렬의 정의 · 연산</a></li>
+      <li><a href="#ch5"><span class="toc-num" style="background:#0f4c75;">5</span>연립방정식 · 역행렬</a></li>
+      <li><a href="#ch6"><span class="toc-num" style="background:#7b3f00;">6</span>함수의 종류 · 성질</a></li>
+    </ul>
+  </div>
+</div>
+
+<div class="content">
+
+<!-- ══════════════════ Chapter 1 ══════════════════ -->
+<div class="chapter ch1" id="ch1">
+  <div class="chapter-header">
+    <div class="chapter-icon">🔢</div>
+    <div>
+      <h2>Chapter 1 · 수의 표현과 진법</h2>
+      <p>수의 종류 · 진법 변환 · 보수 · 음수 표현</p>
+    </div>
+  </div>
+  <div class="chapter-body">
+
+    <!-- 수의 종류 -->
+    <div class="section">
+      <div class="section-title">1-1. 수의 종류 (체계)</div>
+      <div class="card-grid">
+        <div class="card">
+          <h4>자연수 (Natural)</h4>
+          <p>0보다 큰 양의 정수. <br>자리수 × 기수로 표현<br><em>예: 123 = 1×10² + 2×10¹ + 3×10⁰</em></p>
+        </div>
+        <div class="card">
+          <h4>정수 (Integer)</h4>
+          <p>양의 정수 + 음의 정수 + 0<br>덧셈·뺄셈·곱셈 결과 = 항상 정수 (닫혀있음)</p>
+        </div>
+        <div class="card">
+          <h4>유리수 (Rational)</h4>
+          <p>a/b (b≠0) 형태 표현 가능<br>유한소수 또는 순환소수</p>
+        </div>
+        <div class="card">
+          <h4>무리수 (Irrational)</h4>
+          <p>a/b로 표현 불가<br>예: π, e, √2, √3</p>
+        </div>
+        <div class="card highlight">
+          <h4>복소수 (Complex) ⭐</h4>
+          <ul>
+            <li><strong>C = R + iI</strong> (R: 실수부, I: 허수부)</li>
+            <li>i² = −1</li>
+            <li>켤레복소수: C* = a − ib</li>
+            <li>|C|² = CC* = a² + b²</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h4>복소수 사칙연산</h4>
+          <ul>
+            <li>덧셈: (a₁+a₂) + i(b₁+b₂)</li>
+            <li>곱셈: a₁a₂ − b₁b₂ + i(a₂b₁+a₁b₂)</li>
+            <li>나눗셈: 켤레복소수 곱으로 유리화</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <hr class="divider">
+
+    <!-- 진법 표현 -->
+    <div class="section">
+      <div class="section-title">1-2. 진법 표현</div>
+      <table>
+        <tr><th>진법</th><th>사용 숫자</th><th>표현 예시</th></tr>
+        <tr><td class="center">2진수</td><td>0, 1</td><td>1101₂</td></tr>
+        <tr><td class="center">8진수</td><td>0 ~ 7</td><td>157₈</td></tr>
+        <tr><td class="center">10진수</td><td>0 ~ 9</td><td>123₁₀</td></tr>
+        <tr><td class="center">16진수</td><td>0~9, A~F (10~15)</td><td>1A3F₁₆</td></tr>
+      </table>
+      <div class="tip-box">
+        16진수 대응: 10→A, 11→B, 12→C, 13→D, 14→E, 15→F
+      </div>
+    </div>
+
+    <hr class="divider">
+
+    <!-- 진법 변환 -->
+    <div class="section">
+      <div class="section-title">1-3. 진법 변환 방법 (★ 시험 단골)</div>
+
+      <div class="exam-box">
+        <strong>10진수 → 2진수 (정수)</strong><br>
+        ① 2로 반복해서 나눔 → ② 나머지를 역순으로 배열<br>
+        예: 13 ÷ 2 = 6 … 1 → 6 ÷ 2 = 3 … 0 → 3 ÷ 2 = 1 … 1 → 1 ÷ 2 = 0 … 1<br>
+        → 역순: <mark>1101₂</mark>
+      </div>
+
+      <div class="exam-box">
+        <strong>10진수 → 2진수 (소수부)</strong><br>
+        ① 소수부에 2를 곱함 → ② 정수부를 순서대로 나열 (소수부가 0이 될 때까지 반복)<br>
+        예: 0.25 × 2 = <mark>0</mark>.5 → 0.5 × 2 = <mark>1</mark>.0 → 소수부 2진수: <mark>.01</mark>
+      </div>
+
+      <div class="card-grid">
+        <div class="card">
+          <h4>2진수 ↔ 8진수</h4>
+          <p>2진수를 <mark>3자리씩</mark> 묶어 8진수로 변환<br>
+          (정수: 오른쪽→왼쪽, 소수: 왼쪽→오른쪽)<br>
+          모자란 자리는 0으로 채움</p>
+        </div>
+        <div class="card">
+          <h4>2진수 ↔ 16진수</h4>
+          <p>2진수를 <mark>4자리씩</mark> 묶어 16진수로 변환<br>
+          규칙은 2↔8진수와 동일</p>
+        </div>
+      </div>
+
+      <div class="formula-box">
+        예: 2진수 1001111100 → 8진수
+        010 | 011 | 111 | 100
+         2      3      7      4  → 2374₈
+      </div>
+    </div>
+
+    <hr class="divider">
+
+    <!-- 보수 -->
+    <div class="section">
+      <div class="section-title">1-4. 보수 (Complement) ★★★</div>
+
+      <div class="exam-box">
+        <strong>1의 보수</strong>: 모든 비트 반전 (0↔1)<br>
+        예: 00000101 → <mark>11111010</mark>
+      </div>
+      <div class="exam-box">
+        <strong>2의 보수</strong>: 1의 보수 + 1<br>
+        예: 7(10진수) → 111₂ → 000₂(1의보수) → <mark>001₂(2의보수)</mark>
+      </div>
+
+      <div class="tip-box">
+        2의 보수 = 1의 보수에 1을 더한 것. 이걸 외워야 모든 음수 표현 문제 해결!
+      </div>
+    </div>
+
+    <hr class="divider">
+
+    <!-- 음수 표현 -->
+    <div class="section">
+      <div class="section-title">1-5. 음수의 세 가지 표현 방법 ★★★</div>
+
+      <table>
+        <tr><th>방법</th><th>원리</th><th>특징</th><th>표현 범위 (n비트)</th></tr>
+        <tr>
+          <td><strong>부호비트</strong></td>
+          <td>MSB=0(양수), MSB=1(음수)</td>
+          <td>+0과 −0 모두 존재</td>
+          <td>−(2ⁿ⁻¹−1) ~ +(2ⁿ⁻¹−1)</td>
+        </tr>
+        <tr>
+          <td><strong>1의 보수</strong></td>
+          <td>양수 비트 전체 반전</td>
+          <td>+0과 −0 모두 존재</td>
+          <td>−(2ⁿ⁻¹−1) ~ +(2ⁿ⁻¹−1)</td>
+        </tr>
+        <tr style="background:#fff8e1;">
+          <td><strong>2의 보수 ⭐</strong></td>
+          <td>1의보수 + 1</td>
+          <td>0이 하나, 표현 범위 가장 넓음</td>
+          <td><mark>−2ⁿ⁻¹ ~ +(2ⁿ⁻¹−1)</mark></td>
+        </tr>
+      </table>
+
+      <div class="exam-box">
+        <strong>4비트 예시 비교</strong><br>
+        • 부호비트/1의보수: −7 ~ +7 (0이 2개: +0, −0)<br>
+        • 2의 보수: <mark>−8 ~ +7</mark> (0이 1개, −8 추가 표현 가능)
+      </div>
+
+      <div class="warn-box">
+        2의 보수 음수 덧셈 시 최상위 비트(올림수) 발생하면 <mark>그냥 버림</mark><br>
+        1의 보수는 올림수를 하위 비트에 더해줌
+      </div>
+    </div>
+
+  </div>
+</div>
+
+
+<!-- ══════════════════ Chapter 2 ══════════════════ -->
+<div class="chapter ch2" id="ch2">
+  <div class="chapter-header">
+    <div class="chapter-icon">⊕</div>
+    <div>
+      <h2>Chapter 2 · 수학적 논리와 명제</h2>
+      <p>명제 · 논리연산 · 진리표 · 조건명제</p>
+    </div>
+  </div>
+  <div class="chapter-body">
+
+    <div class="section">
+      <div class="section-title">2-1. 명제 (Proposition)</div>
+      <div class="def-box">
+        <strong>명제</strong>: 참(T, 1) 또는 거짓(F, 0)으로 판별 가능한 문장 또는 수식<br>
+        ※ "x+1=3"은 x값에 따라 달라지므로 명제 <mark>아님</mark><br>
+        ※ "1+1=1"은 명제 (거짓으로 판별됨)
+      </div>
+    </div>
+
+    <hr class="divider">
+
+    <div class="section">
+      <div class="section-title">2-2. 논리연산과 진리표 ★★★</div>
+
+      <div class="card-grid">
+        <div class="card highlight">
+          <h4>논리합 (OR) · p ∨ q</h4>
+          <p>둘 중 하나라도 참 → 참<br>
+          FF → F 만 거짓, 나머지 모두 참</p>
+        </div>
+        <div class="card highlight">
+          <h4>논리곱 (AND) · p ∧ q</h4>
+          <p>둘 다 참일 때만 → 참<br>
+          TT → T 만 참, 나머지 모두 거짓</p>
+        </div>
+        <div class="card highlight">
+          <h4>배타적 논리합 (XOR) · p ⊕ q</h4>
+          <p>둘의 진리값이 다를 때 → 참<br>
+          TT→F, TF→T, FT→T, FF→F</p>
+        </div>
+        <div class="card">
+          <h4>부정 (NOT) · ¬p</h4>
+          <p>진리값의 반대<br>T→F, F→T</p>
+        </div>
+      </div>
+
+      <div class="exam-box">
+        <strong>완전 진리표 (4가지 연산 한눈에)</strong>
+        <table style="margin-top:8px;">
+          <tr><th>p</th><th>q</th><th>p∨q</th><th>p∧q</th><th>p⊕q</th><th>¬p</th></tr>
+          <tr><td class="center">T</td><td class="center">T</td><td class="center">T</td><td class="center"><mark>T</mark></td><td class="center">F</td><td class="center">F</td></tr>
+          <tr><td class="center">T</td><td class="center">F</td><td class="center">T</td><td class="center">F</td><td class="center"><mark>T</mark></td><td class="center">F</td></tr>
+          <tr><td class="center">F</td><td class="center">T</td><td class="center">T</td><td class="center">F</td><td class="center"><mark>T</mark></td><td class="center">T</td></tr>
+          <tr><td class="center">F</td><td class="center">F</td><td class="center"><mark>F</mark></td><td class="center">F</td><td class="center">F</td><td class="center">T</td></tr>
+        </table>
+      </div>
+    </div>
+
+    <hr class="divider">
+
+    <div class="section">
+      <div class="section-title">2-3. 합성명제 연산 우선순위 ★</div>
+      <div class="flow">
+        <div class="flow-step">① 괄호</div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-step">② 부정 (¬)</div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-step">③ 논리곱 (∧)</div>
+        <div class="flow-arrow">→</div>
+        <div class="flow-step">④ 논리합 (∨)</div>
+      </div>
+    </div>
+
+    <hr class="divider">
+
+    <div class="section">
+      <div class="section-title">2-4. 조건명제 (Conditional) ★★★</div>
+
+      <div class="def-box">
+        <strong>p → q</strong> : "p이면 q이다"<br>
+        p: 가정(충분조건), q: 결론(필요조건)<br>
+        <mark>p가 T이고 q가 F일 때만 → 거짓 / 나머지는 모두 참</mark>
+      </div>
+
+      <table>
+        <tr><th>명칭</th><th>표기</th><th>p→q와의 진리값 관계</th></tr>
+        <tr><td>원래</td><td>p → q</td><td>기준</td></tr>
+        <tr><td>역 (Converse)</td><td>q → p</td><td>동치 아님</td></tr>
+        <tr><td>이 (Inverse)</td><td>¬p → ¬q</td><td>동치 아님</td></tr>
+        <tr style="background:#fff8e1;"><td><strong>대우 ⭐</strong></td><td>¬q → ¬p</td><td><mark>p→q와 항상 동치</mark></td></tr>
+      </table>
+
+      <div class="tip-box">
+        대우(¬q → ¬p)는 원명제(p→q)와 진리값이 항상 같다! 증명 문제에서 자주 활용
+      </div>
+
+      <div class="exam-box">
+        <strong>조건명제 동치 법칙</strong>: p → q ≡ ¬p ∨ q (함축법칙)
+      </div>
+    </div>
+
+    <hr class="divider">
+
+    <div class="section">
+      <div class="section-title">2-5. 논리적 동치 법칙 ★★★</div>
+
+      <table>
+        <tr><th>법칙 이름</th><th>동치</th></tr>
+        <tr><td>항등법칙</td><td>p∧T≡p, &nbsp; p∨F≡p</td></tr>
+        <tr><td>지배법칙</td><td>p∨T≡T, &nbsp; p∧F≡F</td></tr>
+        <tr><td>멱등법칙</td><td>p∨p≡p, &nbsp; p∧p≡p</td></tr>
+        <tr><td>이중부정</td><td>¬(¬p)≡p</td></tr>
+        <tr><td>부정법칙</td><td>p∨¬p≡T, &nbsp; p∧¬p≡F</td></tr>
+        <tr style="background:#fff8e1;"><td><strong>드모르간 ⭐</strong></td><td><mark>¬(p∨q)≡¬p∧¬q &nbsp; / &nbsp; ¬(p∧q)≡¬p∨¬q</mark></td></tr>
+        <tr><td>함축법칙</td><td>p→q ≡ ¬p∨q</td></tr>
+        <tr><td>교환법칙</td><td>p∨q≡q∨p, &nbsp; p∧q≡q∧p</td></tr>
+        <tr><td>결합법칙</td><td>(p∨q)∨r ≡ p∨(q∨r)</td></tr>
+        <tr><td>분배법칙</td><td>p∨(q∧r)≡(p∨q)∧(p∨r)</td></tr>
+      </table>
+    </div>
+
+  </div>
+</div>
+
+
+<!-- ══════════════════ Chapter 3 ══════════════════ -->
+<div class="chapter ch3" id="ch3">
+  <div class="chapter-header">
+    <div class="chapter-icon">∀</div>
+    <div>
+      <h2>Chapter 3 · 술어논리 · 증명 · 추론</h2>
+      <p>한정자 · 유효/허위 추론 · 추론 규칙</p>
+    </div>
+  </div>
+  <div class="chapter-body">
+
+    <div class="section">
+      <div class="section-title">3-1. 술어논리 (Predicate Logic)</div>
+      <div class="def-box">
+        <strong>명제함수 P(x)</strong>: 변수 x를 포함하여 진리값 판별 가능한 수식<br>
+        <strong>논의영역 D</strong>: 변수 x의 범위
+      </div>
+      <div class="card-grid">
+        <div class="card highlight">
+          <h4>전체한정자 (∀) ⭐</h4>
+          <p>모든 x에 대해 P(x)가 참<br>
+          <code>∀x P(x)</code><br>
+          <em>단 하나라도 거짓이면 전체 거짓</em></p>
+        </div>
+        <div class="card highlight">
+          <h4>존재한정자 (∃) ⭐</h4>
+          <p>P(x)가 참인 x가 존재<br>
+          <code>∃x P(x)</code><br>
+          <em>하나라도 참이면 전체 참</em></p>
+        </div>
+      </div>
+    </div>
+
+    <hr class="divider">
+
+    <div class="section">
+      <div class="section-title">3-2. 추론의 종류</div>
+      <div class="card-grid">
+        <div class="card">
+          <h4>유효추론</h4>
+          <p>전제 P가 참일 때, 결론 Q가 <mark>항상 참</mark>인 추론</p>
+        </div>
+        <div class="card">
+          <h4>허위추론</h4>
+          <p>전제 P가 참일 때, 결론 Q가 <mark>거짓인 경우가 존재</mark>하는 추론</p>
+        </div>
+      </div>
+    </div>
+
+    <hr class="divider">
+
+    <div class="section">
+      <div class="section-title">3-3. 추론 규칙 ★★</div>
+
+      <table>
+        <tr><th>규칙 이름</th><th>추론 형태</th><th>항진명제</th></tr>
+        <tr>
+          <td><strong>긍정논법</strong></td>
+          <td>p, p→q ∴ q</td>
+          <td>(p∧(p→q))→q</td>
+        </tr>
+        <tr>
+          <td><strong>부정논법</strong></td>
+          <td>¬q, p→q ∴ ¬p</td>
+          <td>(¬q∧(p→q))→¬p</td>
+        </tr>
+        <tr>
+          <td><strong>가설적 삼단논법</strong></td>
+          <td>p→q, q→r ∴ p→r</td>
+          <td>((p→q)∧(q→r))→(p→r)</td>
+        </tr>
+        <tr>
+          <td><strong>논리합 삼단논법</strong></td>
+          <td>p∨q, ¬p ∴ q</td>
+          <td>((p∨q)∧¬p)→q</td>
+        </tr>
+        <tr>
+          <td>가산논법</td>
+          <td>p ∴ p∨q</td>
+          <td>p→(p∨q)</td>
+        </tr>
+        <tr>
+          <td>단순화논법</td>
+          <td>p∧q ∴ p</td>
+          <td>(p∧q)→p</td>
+        </tr>
+        <tr>
+          <td>논리곱논법</td>
+          <td>p, q ∴ p∧q</td>
+          <td>(p)∧(q)→(p∧q)</td>
+        </tr>
+        <tr>
+          <td>융해법</td>
+          <td>p∨q, ¬p∨r ∴ q∨r</td>
+          <td>((p∨q)∧(¬p∨r))→(q∨r)</td>
+        </tr>
+      </table>
+
+      <div class="tip-box">
+        긍정논법(Modus Ponens)과 부정논법(Modus Tollens)이 가장 자주 출제됨!<br>
+        긍정논법: p가 참 + p→q가 참 → q가 참<br>
+        부정논법: q가 거짓 + p→q가 참 → p가 거짓
+      </div>
+    </div>
+
+  </div>
+</div>
+
+
+<!-- ══════════════════ Chapter 4 ══════════════════ -->
+<div class="chapter ch4" id="ch4">
+  <div class="chapter-header">
+    <div class="chapter-icon">⊞</div>
+    <div>
+      <h2>Chapter 4 · 행렬의 정의와 연산</h2>
+      <p>행렬 종류 · 덧셈 · 곱셈 · 전치행렬</p>
+    </div>
+  </div>
+  <div class="chapter-body">
+
+    <div class="section">
+      <div class="section-title">4-1. 행렬 용어 정리</div>
+
+      <div class="card-grid">
+        <div class="card">
+          <h4>기본 용어</h4>
+          <ul class="clean">
+            <li><strong>행(Row)</strong>: 가로줄</li>
+            <li><strong>열(Column)</strong>: 세로줄</li>
+            <li><strong>A(i,j) = a_ij</strong>: i행 j열 원소</li>
+            <li><strong>m×n 행렬</strong>: m행 n열</li>
+          </ul>
+        </div>
+        <div class="card highlight">
+          <h4>행렬의 종류 ⭐</h4>
+          <ul class="clean">
+            <li><strong>정방행렬</strong>: 행=열 (n×n)</li>
+            <li><strong>영행렬(0)</strong>: 모든 원소 = 0</li>
+            <li><strong>단위행렬(I)</strong>: 대각=1, 나머지=0</li>
+            <li><strong>대각행렬</strong>: 대각 외 모두 0</li>
+            <li><strong>전치행렬(Aᵀ)</strong>: 행↔열 교환</li>
+            <li><strong>대칭행렬</strong>: A = Aᵀ</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <hr class="divider">
+
+    <div class="section">
+      <div class="section-title">4-2. 행렬 연산 규칙 ★★★</div>
+
+      <div class="exam-box">
+        <strong>행렬 곱셈 조건</strong>: A가 m×n이고 B가 n×p일 때만 AB 가능 → 결과: m×p<br>
+        <mark>A의 열수 = B의 행수</mark> 이어야 한다!
+      </div>
+
+      <div class="exam-box">
+        <strong>행렬 곱 c_ij = Σ(k=1 to n) a_ik × b_kj</strong><br>
+        (A의 i번째 행벡터) · (B의 j번째 열벡터) 내적
+      </div>
+
+      <table>
+        <tr><th>성질</th><th>내용</th></tr>
+        <tr><td>결합법칙</td><td>(AB)C = A(BC) ✅</td></tr>
+        <tr><td>교환법칙</td><td>AB ≠ BA ❌ (일반적으로 성립 안 함!)</td></tr>
+        <tr><td>분배법칙</td><td>A(B+C) = AB + AC ✅</td></tr>
+        <tr><td>단위행렬</td><td>AI = IA = A ✅</td></tr>
+      </table>
+
+      <div class="warn-box">
+        행렬 곱셈은 교환법칙이 성립하지 않는다! AB ≠ BA
+      </div>
+    </div>
+
+    <hr class="divider">
+
+    <div class="section">
+      <div class="section-title">4-3. 전치행렬 성질 ★</div>
+
+      <div class="def-box">
+        <strong>전치행렬 Aᵀ</strong>: A의 (i,j) 원소 → Aᵀ의 (j,i) 원소<br><br>
+        주요 성질:<br>
+        • (Aᵀ)ᵀ = A<br>
+        • (A+B)ᵀ = Aᵀ + Bᵀ<br>
+        • <mark>(AB)ᵀ = BᵀAᵀ</mark> ← 순서가 뒤바뀜! 자주 출제<br>
+        • (kA)ᵀ = kAᵀ
+      </div>
+    </div>
+
+  </div>
+</div>
+
+
+<!-- ══════════════════ Chapter 5 ══════════════════ -->
+<div class="chapter ch5" id="ch5">
+  <div class="chapter-header">
+    <div class="chapter-icon">🔗</div>
+    <div>
+      <h2>Chapter 5 · 연립방정식과 역행렬</h2>
+      <p>기본행연산 · 확대행렬 · 해의 유형 · 역행렬</p>
+    </div>
+  </div>
+  <div class="chapter-body">
+
+    <div class="section">
+      <div class="section-title">5-1. 연립방정식의 행렬 표현 ★★</div>
+
+      <div class="def-box">
+        연립방정식 AX = B<br>
+        • <strong>계수행렬</strong>: A (미지수의 계수로만 구성)<br>
+        • <strong>확대행렬 (augmented)</strong>: [A | B] (B열을 A에 붙인 것)
+      </div>
+    </div>
+
+    <hr class="divider">
+
+    <div class="section">
+      <div class="section-title">5-2. 기본행연산 (Elementary Row Operation) ★★★</div>
+
+      <div class="exam-box">
+        세 가지 기본행연산 (해에 영향 없음):
+        <ol class="clean">
+          <li>한 행에 0이 아닌 상수를 곱한다: <mark>kRᵢ</mark></li>
+          <li>두 행을 교환한다: <mark>Rᵢ ↔ Rⱼ</mark></li>
+          <li>한 행의 상수배를 다른 행에 더한다: <mark>Rᵢ + kRⱼ</mark></li>
+        </ol>
+      </div>
+
+      <div class="tip-box">
+        기본행연산으로 확대행렬을 변환 → 계수행렬이 단위행렬이 되면 유일한 해!
+      </div>
+    </div>
+
+    <hr class="divider">
+
+    <div class="section">
+      <div class="section-title">5-3. 연립방정식 해의 유형 ★★★</div>
+
+      <table>
+        <tr><th>유형</th><th>그래프 의미</th><th>확대행렬 판별법</th></tr>
+        <tr>
+          <td><strong>① 해 없음</strong></td>
+          <td>두 직선이 평행</td>
+          <td>어떤 행이 [0 0 … 0 | k] (k≠0) 형태</td>
+        </tr>
+        <tr style="background:#fff8e1;">
+          <td><strong>② 유일한 해</strong></td>
+          <td>두 직선이 한 점에서 교차</td>
+          <td>계수행렬 부분이 <mark>단위행렬</mark>이 됨</td>
+        </tr>
+        <tr>
+          <td><strong>③ 무수히 많은 해</strong></td>
+          <td>두 직선이 일치</td>
+          <td>어떤 행이 [0 0 … 0 | 0] 형태 (영벡터행)</td>
+        </tr>
+      </table>
+    </div>
+
+    <hr class="divider">
+
+    <div class="section">
+      <div class="section-title">5-4. 역행렬 (Inverse Matrix) ★★★</div>
+
+      <div class="def-box">
+        n×n 정방행렬 A에 대해 <strong>CA = AC = I</strong>를 만족하는 C가 존재할 때<br>
+        A를 <strong>가역행렬(Invertible)</strong>이라 하고, C를 <strong>A의 역행렬 A⁻¹</strong>이라 함<br>
+        역행렬이 없는 행렬 = <strong>특이행렬(Singular)</strong>
+      </div>
+
+      <div class="exam-box">
+        행렬방정식 AX = B의 해: <mark>X = A⁻¹B</mark><br>
+        (단, A가 가역행렬일 때만 가능)
+      </div>
+
+      <div class="card-grid">
+        <div class="card">
+          <h4>역행렬 주요 성질</h4>
+          <ul class="clean">
+            <li>역행렬은 유일하게 존재</li>
+            <li>A⁻¹도 가역행렬 (역행렬은 A)</li>
+            <li>(AB)⁻¹ = B⁻¹A⁻¹</li>
+            <li>(Aᵀ)⁻¹ = (A⁻¹)ᵀ</li>
+          </ul>
+        </div>
+        <div class="card highlight">
+          <h4>2×2 역행렬 공식 ⭐</h4>
+          <p>A = [a b; c d] 일 때<br>
+          <mark>A⁻¹ = (1/det) × [d -b; -c a]</mark><br>
+          det = ad − bc (행렬식)<br>
+          det = 0 이면 역행렬 존재 안 함!</p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+
+<!-- ══════════════════ Chapter 6 ══════════════════ -->
+<div class="chapter ch6" id="ch6">
+  <div class="chapter-header">
+    <div class="chapter-icon">f(x)</div>
+    <div>
+      <h2>Chapter 6 · 함수의 종류와 성질</h2>
+      <p>단사 · 전사 · 전단사 · 합성함수 · 역함수</p>
+    </div>
+  </div>
+  <div class="chapter-body">
+
+    <div class="section">
+      <div class="section-title">6-1. 함수 기본 개념</div>
+      <div class="def-box">
+        <strong>함수 f: A → B</strong><br>
+        • <strong>정의역(Domain)</strong>: 입력 집합 A<br>
+        • <strong>공역(Codomain)</strong>: 출력 가능한 전체 집합 B<br>
+        • <strong>치역(Range)</strong>: 실제 출력 값들의 집합 (⊆ B)
+      </div>
+    </div>
+
+    <hr class="divider">
+
+    <div class="section">
+      <div class="section-title">6-2. 함수의 종류 ★★★</div>
+
+      <table>
+        <tr><th>종류</th><th>조건</th><th>예시</th></tr>
+        <tr style="background:#fff8e1;">
+          <td><strong>단사함수 ⭐</strong><br>(Injective)</td>
+          <td>x₁≠x₂ → f(x₁)≠f(x₂)<br>서로 다른 입력 → 서로 다른 출력</td>
+          <td>f(x) = x+1 ✅<br>f(x) = x² ❌ (f(-1)=f(1))</td>
+        </tr>
+        <tr style="background:#fff8e1;">
+          <td><strong>전사함수 ⭐</strong><br>(Surjective)</td>
+          <td>공역의 모든 원소가 적어도 하나의 정의역 원소와 연결됨<br>치역 = 공역</td>
+          <td>f(x) = x³ ✅<br>f(x) = eˣ ❌ (음수 불가)</td>
+        </tr>
+        <tr style="background:#fff8e1;">
+          <td><strong>전단사함수 ⭐</strong><br>(Bijective)</td>
+          <td>단사 + 전사<br>1:1 대응, 정의역과 공역 원소 수 같음</td>
+          <td>f(x) = x+2 ✅<br>f(x) = x² ❌</td>
+        </tr>
+        <tr>
+          <td><strong>항등함수</strong><br>(Identity)</td>
+          <td>f(x) = x</td>
+          <td>항상 전단사함수</td>
+        </tr>
+        <tr>
+          <td><strong>상수함수</strong><br>(Constant)</td>
+          <td>모든 x에 동일한 값 출력</td>
+          <td>f(x) = 3</td>
+        </tr>
+      </table>
+    </div>
+
+    <hr class="divider">
+
+    <div class="section">
+      <div class="section-title">6-3. 역함수 (Inverse Function) ★★</div>
+
+      <div class="def-box">
+        <strong>역함수 f⁻¹</strong>: 전단사함수에서만 존재<br>
+        f(x) = y  ↔  f⁻¹(y) = x<br><br>
+        • f(f⁻¹(y)) = y<br>
+        • f⁻¹(f(x)) = x
+      </div>
+      <div class="exam-box">
+        예: f(x) = 2x+1 → f⁻¹(x) = (x−1)/2<br>
+        ⚠️ f(x) = x² 는 역함수 없음 (단사함수가 아님)
+      </div>
+    </div>
+
+    <hr class="divider">
+
+    <div class="section">
+      <div class="section-title">6-4. 합성함수 (Composition) ★★</div>
+
+      <div class="def-box">
+        <strong>g∘f</strong>: f: X→Y, g: Y→Z일 때<br>
+        <mark>(g∘f)(x) = g(f(x))</mark><br>
+        X → (f) → Y → (g) → Z
+      </div>
+
+      <div class="tip-box">
+        합성 순서 주의: g∘f는 f를 먼저 적용하고 g를 나중에 적용!<br>
+        예: f(x)=x+1, g(x)=x² → (g∘f)(x) = (x+1)²
+      </div>
+    </div>
+
+    <hr class="divider">
+
+    <div class="section">
+      <div class="section-title">6-5. 바닥함수 & 천정함수</div>
+
+      <div class="card-grid">
+        <div class="card highlight">
+          <h4>바닥함수 ⌊x⌋</h4>
+          <p>x보다 작거나 같은 정수 중 가장 큰 정수<br>
+          예: ⌊3.7⌋ = 3, ⌊−2.3⌋ = −3</p>
+        </div>
+        <div class="card highlight">
+          <h4>천정함수 ⌈x⌉</h4>
+          <p>x보다 크거나 같은 정수 중 가장 작은 정수<br>
+          예: ⌈3.2⌉ = 4, ⌈−2.7⌉ = −2</p>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+
+<!-- ══════════════════ 빠른 참고표 ══════════════════ -->
+<div class="chapter" style="border: 2px solid #ffc107;">
+  <div class="chapter-header" style="background: linear-gradient(90deg, #e65100, #f57c00);">
+    <div class="chapter-icon">⚡</div>
+    <div>
+      <h2>⚡ 시험 직전 핵심 암기 카드</h2>
+      <p>이것만 보고 가자!</p>
+    </div>
+  </div>
+  <div class="chapter-body">
+
+    <div class="card-grid">
+      <div class="card highlight">
+        <h4>🔢 진법 변환</h4>
+        <ul class="clean">
+          <li>10→2진: 2로 나눠 나머지 역순</li>
+          <li>2→8진: 3자리씩 묶기</li>
+          <li>2→16진: 4자리씩 묶기</li>
+          <li>소수부: 2 곱해서 정수부 순서대로</li>
+        </ul>
+      </div>
+      <div class="card highlight">
+        <h4>🔁 음수 표현 범위</h4>
+        <ul class="clean">
+          <li>부호비트/1의보수: −(2ⁿ⁻¹−1) ~ +(2ⁿ⁻¹−1)</li>
+          <li><mark>2의 보수: −2ⁿ⁻¹ ~ +(2ⁿ⁻¹−1)</mark></li>
+          <li>2의 보수가 표현 범위 가장 넓음</li>
+        </ul>
+      </div>
+      <div class="card highlight">
+        <h4>⊕ 논리연산 핵심</h4>
+        <ul class="clean">
+          <li>OR: FF만 거짓</li>
+          <li>AND: TT만 참</li>
+          <li>XOR: 같으면 거짓, 다르면 참</li>
+          <li>p→q: TF일 때만 거짓</li>
+          <li>대우(¬q→¬p) ≡ p→q</li>
+        </ul>
+      </div>
+      <div class="card highlight">
+        <h4>⊞ 행렬 핵심</h4>
+        <ul class="clean">
+          <li>곱셈 가능 조건: A의 열수 = B의 행수</li>
+          <li>AB ≠ BA (교환법칙 안 됨!)</li>
+          <li>(AB)ᵀ = BᵀAᵀ (순서 뒤집힘)</li>
+          <li>(AB)⁻¹ = B⁻¹A⁻¹ (순서 뒤집힘)</li>
+        </ul>
+      </div>
+      <div class="card highlight">
+        <h4>🔗 연립방정식 해 판별</h4>
+        <ul class="clean">
+          <li>행이 [0…0|k≠0] → 해 없음</li>
+          <li>계수행렬 = 단위행렬 → 유일한 해</li>
+          <li>행이 [0…0|0] → 무수히 많은 해</li>
+        </ul>
+      </div>
+      <div class="card highlight">
+        <h4>f(x) 함수 종류</h4>
+        <ul class="clean">
+          <li>단사: 다른 입력 → 다른 출력</li>
+          <li>전사: 치역 = 공역</li>
+          <li>전단사: 단사+전사 (역함수 존재)</li>
+          <li>(g∘f)(x) = g(f(x)) — f 먼저!</li>
+        </ul>
+      </div>
+    </div>
+
+    <div style="margin-top:16px; background:#fff3cd; border:2px solid #ffc107; border-radius:10px; padding:16px; text-align:center;">
+      <strong>🎯 드모르간 법칙 (무조건 암기!)</strong><br><br>
+      <span style="font-size:1.1em;">¬(p ∨ q) ≡ ¬p ∧ ¬q</span><br>
+      <span style="font-size:1.1em;">¬(p ∧ q) ≡ ¬p ∨ ¬q</span><br><br>
+      <em>부정이 들어가면 ∧ ↔ ∨ 교환, 각각 부정</em>
+    </div>
+  </div>
+</div>
+
+</div><!-- /.content -->
+
+<div class="footer">
+  계명대학교 이산수학 시험 요약서 | 이덕우, 이정연 교수 수업자료 기반<br>
+  열심히 공부한 당신, 시험 잘 보세요! 💪
+</div>
+
+</body>
+</html>
