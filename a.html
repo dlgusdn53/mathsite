@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>이산수학 시험 완벽 요약서 | 계명대학교</title>
+<style>
+  :root {
+    --primary: #1a3c6b;
+    --accent: #e63946;
+    --highlight: #fff3cd;
+    --highlight-border: #ffc107;
+    --green: #2d6a4f;
+    --green-bg: #d8f3dc;
+    --purple: #5a189a;
+    --purple-bg: #ede0ff;
+    --blue-bg: #e3f0ff;
+    --card-bg: #ffffff;
+    --border: #dee2e6;
+    --text: #212529;
+    --subtext: #495057;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    font-family: 'Malgun Gothic', 'Apple SD Gothic Neo', sans-serif;
+    background: #f1f3f5;
+    color: var(--text);
+    line-height: 1.7;
+    padding: 20px;
+  }
+  .container { max-width: 900px; margin: 0 auto; background: white; padding: 30px; border-radius: 12px; box-shadow: 0 4px 6px rgba(0,0,0,0.1); }
+  header { text-align: center; border-bottom: 3px solid var(--primary); padding-bottom: 20px; margin-bottom: 30px; }
+  h1 { color: var(--primary); font-size: 28px; margin-bottom: 5px; }
+  .subtitle { color: var(--subtext); font-size: 16px; }
+  
+  .chapter { margin-bottom: 35px; border: 1px solid var(--border); border-radius: 8px; overflow: hidden; }
+  .chapter-header { background: var(--primary); color: white; padding: 12px 20px; font-weight: bold; font-size: 18px; display: flex; justify-content: space-between; }
+  .chapter-content { padding: 20px; }
+  
+  h3 { color: var(--primary); border-left: 5px solid var(--primary); padding-left: 10px; margin: 15px 0 10px 0; font-size: 17px; }
+  ul { list-style: none; padding-left: 5px; }
+  li { margin-bottom: 8px; position: relative; padding-left: 18px; }
+  li::before { content: "•"; position: absolute; left: 0; color: var(--primary); font-weight: bold; }
+  
+  .grid { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-top: 20px; }
+  .card { background: #f8f9fa; border: 1px solid var(--border); padding: 15px; border-radius: 6px; }
+  .highlight { background: var(--highlight); border: 1px solid var(--highlight-border); }
+  .important { color: var(--accent); font-weight: bold; }
+  .formula { background: #eee; padding: 2px 6px; border-radius: 4px; font-family: 'Consolas', monospace; font-weight: bold; }
+  
+  footer { text-align: center; margin-top: 40px; color: #868e96; font-size: 13px; }
+  
+  /* 장별 색상 구분 */
+  .ch3 { border-color: var(--green); }
+  .ch3 .chapter-header { background: var(--green); }
+  .ch3 h3 { border-left-color: var(--green); }
+</style>
+</head>
+<body>
+
+<div class="container">
+  <header>
+    <h1>이산수학 시험 완벽 요약서</h1>
+    <p class="subtitle">계명대학교 | 제 3장 증명 업데이트 버전</p>
+  </header>
+
+  <div class="chapter ch3">
+    <div class="chapter-header">
+      <span>Chapter 3. 증명 (Proof)</span>
+      <span>핵심 요약</span>
+    </div>
+    <div class="chapter-content">
+      <h3>1. 증명의 기초 (Axiom & Theorem)</h3>
+      <ul>
+        <li><span class="important">공리(Axiom):</span> 항상 참으로 간주되어 증명이 필요 없는 명제 [cite: 154]</li>
+        <li><span class="important">정의(Definition):</span> 용어의 의미를 명확하게 규정한 문장 [cite: 155]</li>
+        <li><span class="important">정리(Theorem):</span> 공리와 정의를 이용해 참임이 확인된 문식 (예: 피타고라스 정리) [cite: 157, 158]</li>
+      </ul>
+
+      <div class="grid">
+        <div class="card">
+          <h4>💡 직접증명법</h4>
+          <p>조건 $p \to q$가 참임을 보이기 위해 가정 $p$로부터 유효한 추론으로 결론 $q$를 직접 연역 [cite: 162]</p>
+        </div>
+        <div class="card">
+          <h4>💡 간접증명법</h4>
+          <p>직접 증명이 어려울 때 대우나 모순을 이용함 [cite: 197]</p>
+          <ul style="font-size: 13px; margin-top:5px;">
+            <li>대우법: $p \to q \equiv \neg q \to \neg p$ [cite: 193]</li>
+            <li>배리법: 결론을 부정해 모순 도출 [cite: 195]</li>
+          </ul>
+        </div>
+      </div>
+
+      <h3>2. 수학적 귀납법 (Mathematical Induction)</h3>
+      <p>모든 자연수 $n$에 대해 명제가 성립함을 증명 [cite: 263]</p>
+      <ul style="margin-top:10px;">
+        <li><strong>단계 1 (기본가정):</strong> $n=1$ 등 첫 번째 값에 대해 참임을 증명 [cite: 265]</li>
+        <li><strong>단계 2 (귀납가정):</strong> $n=k$일 때 참이라고 가정 [cite: 266]</li>
+        <li><strong>단계 3 (귀납증명):</strong> $n=k+1$일 때도 참임을 증명 [cite: 267]</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="chapter">
+    <div class="chapter-header">
+      <span>Chapter 4. 행렬 (Matrix)</span>
+      <span>기존 3장</span>
+    </div>
+    <div class="chapter-content">
+      <div class="grid">
+        <div class="card highlight">
+          <h4>⊞ 행렬 핵심 연산</h4>
+          <ul>
+            <li>곱셈 조건: A의 열수 = B의 행수</li>
+            <li><span class="important">AB ≠ BA</span> (교환법칙 성립 안 함)</li>
+            <li>$(AB)^T = B^T A^T$ (전치 시 순서 변경)</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h4>행렬의 종류</h4>
+          <ul>
+            <li>단위행렬(I): 곱해도 자신 유지</li>
+            <li>역행렬: $AA^{-1} = I$ 성립</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="chapter">
+    <div class="chapter-header">
+      <span>Chapter 5. 연립방정식</span>
+      <span>기존 4장</span>
+    </div>
+    <div class="chapter-content">
+      <h3>🔗 해의 판별</h3>
+      <div class="card">
+        <ul>
+          <li>행이 <span class="formula">[0…0|k≠0]</span> 이면 <span class="important">해 없음</span></li>
+          <li>계수행렬이 단위행렬로 정리되면 <span class="important">유일한 해</span></li>
+          <li>행이 <span class="formula">[0…0|0]</span> 이면 <span class="important">무수히 많은 해</span></li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="chapter" style="border-color: var(--purple);">
+    <div class="chapter-header" style="background: var(--purple);">
+      <span>Chapter 6. 함수 (Functions)</span>
+      <span>기존 5장</span>
+    </div>
+    <div class="chapter-content">
+      <div class="grid">
+        <div class="card">
+          <h4>f(x) 주요 종류</h4>
+          <ul>
+            <li><strong>단사:</strong> 서로 다른 x는 다른 y 대응</li>
+            <li><strong>전사:</strong> 공역과 치역이 일치</li>
+            <li><strong>전단사:</strong> 단사+전사 (역함수 존재 조건)</li>
+          </ul>
+        </div>
+        <div class="card">
+          <h4>합성함수</h4>
+          <p>$(g \circ f)(x) = g(f(x))$</p>
+          <p style="font-size: 13px; color: var(--accent);">* $f$를 먼저 계산함에 주의!</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    <p>© 2026 Discrete Mathematics Study Summary. All rights reserved.</p>
+  </footer>
+</div>
+
+</body>
+</html>
